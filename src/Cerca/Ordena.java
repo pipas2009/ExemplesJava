@@ -10,7 +10,8 @@ public class Ordena {
         //insertation(nums);
         //selection(nums);
         //bubbleSorts(nums);
-        bubbleRec(nums, nums.length - 1);
+        //bubbleRec(nums, nums.length - 1);
+        mergeSort(nums, 0, nums.length-1);
         printArray(nums);
     }
 
@@ -81,8 +82,6 @@ public class Ordena {
                     swap(a, i, i + 1);
                 }
             }
-            System.out.println("\n" + f + ": ");
-            printArray(a);
             bubbleRec(a, f - 1);
         }
     }
@@ -92,6 +91,7 @@ public class Ordena {
             int mid= (b+t)/2;
             mergeSort(a,b,mid);
             mergeSort(a, mid+1, t);
+            merge(a, b, mid, t);
         }
     }
 
